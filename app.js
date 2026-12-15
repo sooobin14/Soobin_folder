@@ -1,4 +1,4 @@
-/* 오늘 뭐 하지? - 여행 코스 추천 로직과 화면 제어
+/* 여행코스추천서비스 - 여행 코스 추천 로직과 화면 제어
  * data.js 의 REGIONS, PLACES 를 사용합니다.
  */
 
@@ -364,7 +364,7 @@ $("shareBtn").addEventListener("click", async () => {
   if (state.course.length < 2) return toast("장소가 2곳 이상 있어야 공유할 수 있어요");
 
   const { total, cost } = summarize(state.course, state.start);
-  const text = `[오늘 뭐 하지?] ${state.title}\n` +
+  const text = `[여행코스추천서비스] ${state.title}\n` +
     state.course.map((p, i) => `${i + 1}. ${p.name} (체류 ${fmtMin(p.stay)})`).join("\n") +
     `\n총 예상 ${fmtMin(total)} · ${won(cost)}`;
 
