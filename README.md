@@ -21,12 +21,6 @@ python -m http.server 8000
 
 브라우저에서 `http://localhost:8000` 으로 접속하세요.
 
-## Vercel 배포
-
-1. 이 폴더를 GitHub 저장소에 푸시합니다.
-2. Vercel에서 **Add New → Project**로 저장소를 import합니다.
-3. Framework Preset은 **Other**로 두고, Build Command와 Output Directory는 비워 둡니다.
-4. Deploy를 누르면 됩니다.
 
 ## 주의할 점
 
