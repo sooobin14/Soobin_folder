@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘 뭐 하지?</title>
+  <meta name="description" content="남은 시간, 예산, 취향을 고르면 전국 여행지에서 즉흥 당일 여행 코스를 추천해 드려요.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>오늘 뭐 하지?</h1>
+  <p>남은 시간과 예산, 취향에 맞춰 즉흥 여행 코스를 추천해 드려요</p>
+</header>
+
+<main class="container">
+
+  <div class="notice">
+    현재는 <b>전국 10개 여행지(서울·부산·제주·강릉·경주·전주·여수·속초·통영·담양)</b>의 샘플 장소로 동작합니다.
+    장소 좌표·운영 시간·비용은 예시 값이니 실제 이용 전 확인이 필요합니다.
+  </div>
+
+  <!-- 1. 조건 입력 -->
+  <section class="card" id="formCard">
+    <h2>1. 여행 조건 입력</h2>
+    <div class="grid">
+      <div>
+        <label for="region">여행 지역</label>
+        <select id="region">
+          <option value="서울">서울</option>
+          <option value="부산">부산</option>
+          <option value="제주">제주</option>
+          <option value="강릉">강릉</option>
+          <option value="경주">경주</option>
+          <option value="전주">전주</option>
+          <option value="여수">여수</option>
+          <option value="속초">속초</option>
+          <option value="통영">통영</option>
+          <option value="담양">담양</option>
+        </select>
+      </div>
+      <div>
+        <label>출발 위치</label>
+        <div class="row"><button type="button" class="ghost" id="geoBtn">현재 위치 사용</button></div>
+        <div class="meta" id="startLabel">기본: 서울 중심부</div>
+      </div>
+      <div>
+        <label for="startTime">여행 시작 시간</label>
+        <input type="time" id="startTime" value="13:00">
+      </div>
+      <div>
+        <label for="endTime">여행 종료 시간</label>
+        <input type="time" id="endTime" value="18:00">
+      </div>
+      <div>
+        <label for="budget">전체 예산 (원)</label>
+        <input type="number" id="budget" value="30000" min="0" step="1000">
+      </div>
+    </div>
+
+    <div class="block">
+      <label>여행 취향 (하나 이상)</label>
+      <div class="prefs" id="prefs">
+        <label><input type="checkbox" value="맛집" checked>맛집</label>
+        <label><input type="checkbox" value="카페">카페</label>
+        <label><input type="checkbox" value="관광지" checked>관광지</label>
+        <label><input type="checkbox" value="자연">자연</label>
+        <label><input type="checkbox" value="쇼핑">쇼핑</label>
+        <label><input type="checkbox" value="사진 명소">사진 명소</label>
+        <label><input type="checkbox" value="문화·전시">문화·전시</label>
+      </div>
+    </div>
+
+    <button type="button" class="primary" id="recommendBtn">추천받기</button>
+    <div id="formError" class="notice error hidden"></div>
+  </section>
+
+  <!-- 2. 추천 결과 -->
+  <section class="card hidden" id="resultCard">
+    <h2 id="resultTitle">2. 추천 코스</h2>
+    <div id="noticeBox"></div>
+
+    <div class="summary hidden" id="summary">
+      <div><b id="sumTime">-</b><span>총 예상 소요</span></div>
+      <div><b id="sumTravel">-</b><span>이동 시간</span></div>
+      <div><b id="sumCost">-</b><span>총 예상 비용</span></div>
+    </div>
+
+    <div id="places"></div>
+
+    <div class="row actions-bottom">
+      <button type="button" class="ghost" id="reBtn">다시 추천</button>
+      <button type="button" class="ghost" id="saveBtn">코스 저장</button>
+      <button type="button" class="ghost" id="shareBtn">공유하기</button>
+    </div>
+
+    <textarea id="shareBox" class="hidden" rows="6" readonly></textarea>
+    <div id="map" class="map"></div>
+  </section>
+
+  <!-- 3. 저장한 코스 -->
+  <section class="card">
+    <h2>저장한 코스</h2>
+    <div id="savedList"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>저장한 코스는 이 브라우저(localStorage)에만 보관됩니다. 로그인 기능은 아직 없습니다.</p>
+  <p><a href="개인정보처리방침.html">개인정보처리방침</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
